@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 6141079808268900126}
   - component: {fileID: 8696351020597049008}
   - component: {fileID: 1049688611209695505}
-  - component: {fileID: 9146253995199038359}
   - component: {fileID: 4517561679932105079}
+  - component: {fileID: 8988734686787270841}
   m_Layer: 14
   m_Name: Boss_Base
   m_TagString: Untagged
@@ -122,8 +122,25 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!58 &9146253995199038359
-CircleCollider2D:
+--- !u!114 &4517561679932105079
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6118771434383935945}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5109f49a67c009a569de5645d0c058b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Boss
+  data: {fileID: 11400000, guid: b99934e553341fde9b826771ff545e01, type: 2}
+  spriteRenderer: {fileID: 8696351020597049008}
+  flashMaterial: {fileID: 2100000, guid: 6b573d6864795b4baa21ea214d4b76b7, type: 2}
+  flashTime: 0.06
+  bossData: {fileID: 0}
+--- !u!60 &8988734686787270841
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -157,21 +174,48 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.42
---- !u!114 &4517561679932105079
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6118771434383935945}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5109f49a67c009a569de5645d0c058b3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Boss
-  data: {fileID: 11400000, guid: b99934e553341fde9b826771ff545e01, type: 2}
-  spriteRenderer: {fileID: 8696351020597049008}
-  flashMaterial: {fileID: 2100000, guid: 6b573d6864795b4baa21ea214d4b76b7, type: 2}
-  flashTime: 0.06
-  bossData: {fileID: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.94, y: 0.89}
+    newSize: {x: 0.7950311, y: 0.9006211}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.14999999, y: -0.145}
+      - {x: 0.24, y: -0.074999996}
+      - {x: 0.26999998, y: 0.035}
+      - {x: 0.41, y: 0.055}
+      - {x: 0.42, y: 0.085}
+      - {x: 0.42, y: 0.195}
+      - {x: 0.35, y: 0.265}
+      - {x: 0.29, y: 0.345}
+      - {x: 0.25, y: 0.39499998}
+      - {x: 0.19999999, y: 0.42499998}
+      - {x: 0.13, y: 0.42499998}
+      - {x: 0.02, y: 0.385}
+      - {x: -0.02, y: 0.345}
+      - {x: -0.06, y: 0.24499999}
+      - {x: 0, y: 0.205}
+      - {x: 0, y: 0.185}
+      - {x: -0.11, y: 0.295}
+      - {x: -0.21, y: 0.375}
+      - {x: -0.29999998, y: 0.345}
+      - {x: -0.35999998, y: 0.305}
+      - {x: -0.39, y: 0.275}
+      - {x: -0.47, y: 0.145}
+      - {x: -0.47, y: 0.055}
+      - {x: -0.19, y: -0.085}
+      - {x: -0.11, y: -0.155}
+      - {x: -0.14999999, y: -0.175}
+      - {x: -0.21, y: -0.315}
+      - {x: -0.14999999, y: -0.375}
+      - {x: 0, y: -0.415}
+      - {x: 0.14, y: -0.415}
+      - {x: 0.24, y: -0.315}
+      - {x: 0.22, y: -0.275}
+      - {x: 0.19, y: -0.185}
+  m_UseDelaunayMesh: 1
