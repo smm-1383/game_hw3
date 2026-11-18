@@ -17,6 +17,8 @@ public static class GameEvents
     public static Action GameOver;
     public static Action Victory;
     public static Action<GameState> StateChanged;
+    public static Action<SfxType> Sfx;
+    public static Action BossEnraged;
 
     public static void Clear()
     {
@@ -35,5 +37,7 @@ public static class GameEvents
         GameOver = null;
         Victory = null;
         StateChanged = null;
+        Sfx = null;
+        BossEnraged = null;
     }
 }

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class AudioManager : MonoBehaviour
@@ -5,14 +6,29 @@ public class AudioManager : MonoBehaviour
     public static AudioManager Instance { get; private set; }
 
     [SerializeField] private AudioSource musicSource;
-    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip startMusic;
+    [SerializeField] private SfxEntry[] sfx;
+    [SerializeField] private int voiceCount = 8;
+    [SerializeField] private float fadeTime = 1.5f;
+
+    private AudioSource otherMusic;
+    private AudioSource[] voices;
+    private int nextVoice;
+    private float fade = 1f;
+    private readonly Dictionary<SfxType, SfxEntry> entries = new Dictionary<SfxType, SfxEntry>();
+    private readonly Dictionary<SfxType, float> lastPlayed = new Dictionary<SfxType, float>();
+
+    public AudioClip CurrentMusic
+    {
+        get { return musicSource.clip; }
+    }
 
     public float MasterVolume
     {
         get { return PlayerPrefs.GetFloat("MasterVolume", 1f); }
         set
         {
-            PlayerPrefs.SetFloat("MasterVolume", value);
+            Store("MasterVolume", value);
             ApplyVolumes();
         }
     }
@@ -22,7 +38,7 @@ public class AudioManager : MonoBehaviour
         get { return PlayerPrefs.GetFloat("MusicVolume", 0.7f); }
         set
         {
-            PlayerPrefs.SetFloat("MusicVolume", value);
+            Store("MusicVolume", value);
             ApplyVolumes();
         }
     }
@@ -30,7 +46,7 @@ public class AudioManager : MonoBehaviour
     public float SfxVolume
     {
         get { return PlayerPrefs.GetFloat("SfxVolume", 1f); }
-        set { PlayerPrefs.SetFloat("SfxVolume", value); }
+        set { Store("SfxVolume", value); }
     }
 
     public bool MusicOn
@@ -43,26 +59,82 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+    private void Store(string key, float value)
+    {
+        PlayerPrefs.SetFloat(key, value);
+        PlayerPrefs.Save();
+    }
+
     private void Awake()
     {
         Instance = this;
         if (musicSource == null)
         {
             musicSource = gameObject.AddComponent<AudioSource>();
-            musicSource.loop = true;
         }
-        if (sfxSource == null)
+        otherMusic = gameObject.AddComponent<AudioSource>();
+        musicSource.loop = true;
+        otherMusic.loop = true;
+        musicSource.playOnAwake = false;
+        otherMusic.playOnAwake = false;
+        voices = new AudioSource[voiceCount];
+        for (int i = 0; i < voices.Length; i++)
         {
-            sfxSource = gameObject.AddComponent<AudioSource>();
+            voices[i] = gameObject.AddComponent<AudioSource>();
+            voices[i].playOnAwake = false;
+        }
+        foreach (SfxEntry entry in sfx)
+        {
+            entries[entry.type] = entry;
         }
         ApplyVolumes();
+    }
+
+    private void OnEnable()
+    {
+        GameEvents.Sfx += PlaySfx;
+        GameEvents.PlayerDamaged += OnPlayerDamaged;
+        GameEvents.BossEnraged += OnBossEnraged;
+        GameEvents.LevelCompleted += OnLevelCompleted;
+        GameEvents.GameOver += OnGameOver;
+        GameEvents.Victory += OnVictory;
+    }
+
+    private void OnDisable()
+    {
+        GameEvents.Sfx -= PlaySfx;
+        GameEvents.PlayerDamaged -= OnPlayerDamaged;
+        GameEvents.BossEnraged -= OnBossEnraged;
+        GameEvents.LevelCompleted -= OnLevelCompleted;
+        GameEvents.GameOver -= OnGameOver;
+        GameEvents.Victory -= OnVictory;
+    }
+
+    private void Start()
+    {
+        PlayMusic(startMusic);
+    }
+
+    private void Update()
+    {
+        if (fade < 1f)
+        {
+            fade = Mathf.Min(1f, fade + Time.unscaledDeltaTime / fadeTime);
+        }
+        ApplyVolumes();
+        if (fade >= 1f && otherMusic.isPlaying)
+        {
+            otherMusic.Stop();
+        }
     }
 
     private void ApplyVolumes()
     {
         AudioListener.volume = MasterVolume;
-        musicSource.volume = MusicVolume;
+        musicSource.volume = MusicVolume * fade;
+        otherMusic.volume = MusicVolume * (1f - fade);
         musicSource.mute = !MusicOn;
+        otherMusic.mute = !MusicOn;
     }
 
     public void PlayMusic(AudioClip clip)
@@ -71,16 +143,57 @@ public class AudioManager : MonoBehaviour
         {
             return;
         }
+        AudioSource old = musicSource;
+        musicSource = otherMusic;
+        otherMusic = old;
         musicSource.clip = clip;
         musicSource.Play();
+        fade = otherMusic.isPlaying ? 0f : 1f;
+        ApplyVolumes();
     }
 
-    public void PlaySfx(AudioClip clip, float volume = 1f)
+    public void PlaySfx(SfxType type)
     {
-        if (clip == null)
+        if (!entries.TryGetValue(type, out SfxEntry entry) || entry.clips.Length == 0)
         {
             return;
         }
-        sfxSource.PlayOneShot(clip, volume * SfxVolume);
+        float now = Time.unscaledTime;
+        if (lastPlayed.TryGetValue(type, out float last) && now - last < entry.cooldown)
+        {
+            return;
+        }
+        lastPlayed[type] = now;
+        AudioSource voice = voices[nextVoice];
+        nextVoice = (nextVoice + 1) % voices.Length;
+        voice.clip = entry.clips[Random.Range(0, entry.clips.Length)];
+        voice.volume = entry.volume * SfxVolume;
+        voice.pitch = Random.Range(entry.pitchMin, entry.pitchMax);
+        voice.Play();
+    }
+
+    private void OnPlayerDamaged()
+    {
+        PlaySfx(SfxType.PlayerHit);
+    }
+
+    private void OnBossEnraged()
+    {
+        PlaySfx(SfxType.BossRoar);
+    }
+
+    private void OnLevelCompleted(int level)
+    {
+        PlaySfx(SfxType.LevelComplete);
+    }
+
+    private void OnGameOver()
+    {
+        PlaySfx(SfxType.GameOver);
+    }
+
+    private void OnVictory()
+    {
+        PlaySfx(SfxType.Victory);
     }
 }
