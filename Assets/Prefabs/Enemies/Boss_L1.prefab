@@ -13,9 +13,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: ccae428a3f1e0bb04b96f61f366f114f, type: 2}
     - target: {fileID: 4517561679932105079, guid: d6fa2246e69949ca691449aff6ecda7f, type: 3}
-      propertyPath: hoverViewportY
-      value: 0.72
-      objectReference: {fileID: 0}
+      propertyPath: bossData
+      value: 
+      objectReference: {fileID: 11400000, guid: 7c839834c64053c1fbb4bf6a9284af15, type: 2}
     - target: {fileID: 6118771434383935945, guid: d6fa2246e69949ca691449aff6ecda7f, type: 3}
       propertyPath: m_Name
       value: Boss_L1

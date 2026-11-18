@@ -12,6 +12,7 @@ public static class GameEvents
     public static Action RoundCleared;
     public static Action<Boss> BossSpawned;
     public static Action<float> BossHealthChanged;
+    public static Action BossDied;
     public static Action<int> LevelCompleted;
     public static Action GameOver;
     public static Action Victory;
@@ -29,6 +30,7 @@ public static class GameEvents
         RoundCleared = null;
         BossSpawned = null;
         BossHealthChanged = null;
+        BossDied = null;
         LevelCompleted = null;
         GameOver = null;
         Victory = null;

@@ -74,6 +74,16 @@ public class PlayerController : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        Touch(other);
+    }
+
+    private void OnTriggerStay2D(Collider2D other)
+    {
+        Touch(other);
+    }
+
+    private void Touch(Collider2D other)
+    {
         if (invincible || !other.TryGetComponent(out IHazard hazard))
         {
             return;

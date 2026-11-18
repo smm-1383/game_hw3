@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 9146253995199038359}
   - component: {fileID: 4517561679932105079}
   m_Layer: 14
-  m_Name: StubBoss
+  m_Name: Boss_Base
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -167,16 +167,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 6118771434383935945}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fc5d15ce39e9b3cf97b6ded4c58182d, type: 3}
+  m_Script: {fileID: 11500000, guid: 5109f49a67c009a569de5645d0c058b3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StubBoss
+  m_EditorClassIdentifier: Assembly-CSharp::Boss
   data: {fileID: 11400000, guid: b99934e553341fde9b826771ff545e01, type: 2}
   spriteRenderer: {fileID: 8696351020597049008}
   flashMaterial: {fileID: 2100000, guid: 6b573d6864795b4baa21ea214d4b76b7, type: 2}
   flashTime: 0.06
-  maxHp: 100
-  enrageThreshold: 0.3
-  moveSpeed: 3
-  eggInterval: 1.2
-  hoverViewportY: 0.78
-  sideMargin: 2.5
+  bossData: {fileID: 0}
