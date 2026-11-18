@@ -163,6 +163,10 @@ public class AudioManager : MonoBehaviour
         {
             return;
         }
+        if (Random.value > entry.chance || (entry.maxOverlap > 0 && CountPlaying(entry) >= entry.maxOverlap))
+        {
+            return;
+        }
         lastPlayed[type] = now;
         AudioSource voice = voices[nextVoice];
         nextVoice = (nextVoice + 1) % voices.Length;
@@ -170,6 +174,19 @@ public class AudioManager : MonoBehaviour
         voice.volume = entry.volume * SfxVolume;
         voice.pitch = Random.Range(entry.pitchMin, entry.pitchMax);
         voice.Play();
+    }
+
+    private int CountPlaying(SfxEntry entry)
+    {
+        int count = 0;
+        foreach (AudioSource voice in voices)
+        {
+            if (voice.isPlaying && System.Array.IndexOf(entry.clips, voice.clip) >= 0)
+            {
+                count++;
+            }
+        }
+        return count;
     }
 
     private void OnPlayerDamaged()

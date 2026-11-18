@@ -154,6 +154,8 @@ MonoBehaviour:
     pitchMin: 0.92
     pitchMax: 1.1
     cooldown: 0.06
+    chance: 1
+    maxOverlap: 0
   - type: 1
     clips:
     - {fileID: 8300000, guid: b2a7dbe2d885d44da8f71d5aba848722, type: 3}
@@ -161,6 +163,8 @@ MonoBehaviour:
     pitchMin: 0.55
     pitchMax: 0.6
     cooldown: 0
+    chance: 1
+    maxOverlap: 0
   - type: 2
     clips:
     - {fileID: 8300000, guid: fb971d5f7325590288ee1ed39be77923, type: 3}
@@ -168,6 +172,8 @@ MonoBehaviour:
     pitchMin: 1
     pitchMax: 1
     cooldown: 0
+    chance: 1
+    maxOverlap: 0
   - type: 3
     clips:
     - {fileID: 8300000, guid: 3e545d9729d7a217998a4e1a1e1ab7dd, type: 3}
@@ -175,6 +181,8 @@ MonoBehaviour:
     pitchMin: 0.85
     pitchMax: 1.15
     cooldown: 0.08
+    chance: 1
+    maxOverlap: 0
   - type: 4
     clips:
     - {fileID: 8300000, guid: 89b2adb5b9cd8ee029e00c16b306d7fb, type: 3}
@@ -182,13 +190,20 @@ MonoBehaviour:
     pitchMin: 0.85
     pitchMax: 1.25
     cooldown: 0.35
+    chance: 1
+    maxOverlap: 0
   - type: 5
     clips:
-    - {fileID: 8300000, guid: e954deeeb8893349bad97fc6a7e209df, type: 3}
-    volume: 0.6
-    pitchMin: 0.8
-    pitchMax: 1.2
-    cooldown: 0.05
+    - {fileID: 8300000, guid: 636dd3b87943ef7ebb8561e6ea2a9e1a, type: 3}
+    - {fileID: 8300000, guid: 3cc5004c8529c42daabd34e0e94f352e, type: 3}
+    - {fileID: 8300000, guid: 4331aa65a9c8bc032810f61f017480d8, type: 3}
+    - {fileID: 8300000, guid: 35a437427d2cb1295b1c1928df22b1ff, type: 3}
+    volume: 1
+    pitchMin: 0.9
+    pitchMax: 1.1
+    cooldown: 0.03
+    chance: 0.5
+    maxOverlap: 3
   - type: 6
     clips:
     - {fileID: 8300000, guid: 7aa11753694153d7cb130ec1326f8c84, type: 3}
@@ -196,6 +211,8 @@ MonoBehaviour:
     pitchMin: 0.9
     pitchMax: 1.2
     cooldown: 0.06
+    chance: 1
+    maxOverlap: 0
   - type: 7
     clips:
     - {fileID: 8300000, guid: 5907d0e907ebc708b92beb5863b64175, type: 3}
@@ -203,6 +220,8 @@ MonoBehaviour:
     pitchMin: 1
     pitchMax: 1
     cooldown: 0
+    chance: 1
+    maxOverlap: 0
   - type: 8
     clips:
     - {fileID: 8300000, guid: 1c903c6334c125ba7ae9e64a6e332cd0, type: 3}
@@ -210,6 +229,8 @@ MonoBehaviour:
     pitchMin: 1
     pitchMax: 1
     cooldown: 0
+    chance: 1
+    maxOverlap: 0
   - type: 9
     clips:
     - {fileID: 8300000, guid: de201d7eaa7a6e953bea5e7747d88379, type: 3}
@@ -217,6 +238,8 @@ MonoBehaviour:
     pitchMin: 0.95
     pitchMax: 1.05
     cooldown: 0.1
+    chance: 1
+    maxOverlap: 0
   - type: 10
     clips:
     - {fileID: 8300000, guid: 0fd125e054736bc2aa4f498a0bc30e8a, type: 3}
@@ -224,6 +247,8 @@ MonoBehaviour:
     pitchMin: 1
     pitchMax: 1
     cooldown: 0
+    chance: 1
+    maxOverlap: 0
   - type: 11
     clips:
     - {fileID: 8300000, guid: 4133198fb5006249a90b8eece57d8ed9, type: 3}
@@ -231,6 +256,8 @@ MonoBehaviour:
     pitchMin: 1
     pitchMax: 1
     cooldown: 0
+    chance: 1
+    maxOverlap: 0
   - type: 12
     clips:
     - {fileID: 8300000, guid: 3fe84b81c5dc06cfe902fe8069db2c29, type: 3}
@@ -238,6 +265,8 @@ MonoBehaviour:
     pitchMin: 1
     pitchMax: 1
     cooldown: 0
+    chance: 1
+    maxOverlap: 0
   - type: 13
     clips:
     - {fileID: 8300000, guid: 9903862aa959287cb9dc8d7bd8d41634, type: 3}
@@ -245,6 +274,8 @@ MonoBehaviour:
     pitchMin: 1
     pitchMax: 1
     cooldown: 0
+    chance: 1
+    maxOverlap: 0
   - type: 14
     clips:
     - {fileID: 8300000, guid: 11ec302fca401827d83442ad78072720, type: 3}
@@ -252,6 +283,8 @@ MonoBehaviour:
     pitchMin: 0.5
     pitchMax: 0.55
     cooldown: 0
+    chance: 1
+    maxOverlap: 0
   - type: 15
     clips:
     - {fileID: 8300000, guid: 6d6ee23b9c836f55781b3f96efbd86cd, type: 3}
@@ -259,5 +292,7 @@ MonoBehaviour:
     pitchMin: 0.65
     pitchMax: 0.7
     cooldown: 0.5
+    chance: 1
+    maxOverlap: 0
   voiceCount: 8
   fadeTime: 1.5

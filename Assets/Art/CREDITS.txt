@@ -17,7 +17,7 @@ Kenney, Planets - https://kenney.nl/assets/planets - CC0
   Earth-like planet (Level 1) and tan/orange planet (Level 2).
 Kenney, Food Kit (2D preview render of the burger) - https://kenney.nl/assets/food-kit - CC0
 Kenney, Digital Audio - https://kenney.nl/assets/digital-audio - CC0 (food and gift pickup, victory, game over and level complete jingles)
-Kenney, Sci-fi Sounds - https://kenney.nl/assets/sci-fi-sounds - CC0 (lasers, explosions, missile launch, player hit, chicken squish, boss roar, laser sweep)
+Kenney, Sci-fi Sounds - https://kenney.nl/assets/sci-fi-sounds - CC0 (lasers, explosions, missile launch, player hit, boss roar, laser sweep)
 Kenney, Interface Sounds - https://kenney.nl/assets/interface-sounds - CC0 (UI click)
 Screaming Brain Studios, Seamless Space Backgrounds (1024 px) -
   https://screamingbrainstudios.itch.io/seamless-space-backgrounds - CC0
@@ -42,6 +42,12 @@ Hiross, Simple Feather - https://opengameart.org/content/simple-feather - CC0 (f
 SketchyLogic, NES Shooter Music - https://opengameart.org/node/28624 - CC0
   Map = menu, Mercury = Level 1, Mars = Level 2, Venus = Level 3, Boss = boss fights.
 EZduzziteh, Squish Sounds Effects - https://opengameart.org/content/squish-sounds-effects - CC0 (egg splat)
+Mastersoundboy2005, Cartoon Chicken Loud Single Screaming Squawk sound effect - https://freesound.org/people/Mastersoundboy2005/sounds/727396/ - CC0
+  (Assets/Audio/Sfx/hen_squawk.ogg, first 0.55 seconds, faded out)
+Preacher13, Bwack.mp3 - https://freesound.org/people/Preacher13/sounds/673255/ - CC0
+  (Assets/Audio/Sfx/hen_bwack.ogg, a 0.7 second cut, faded out)
+chanyatenn, chicken sound - clucking.wav - https://freesound.org/people/chanyatenn/sounds/424076/ - CC0
+  (Assets/Audio/Sfx/hen_cluck.ogg and hen_bawkbuk.ogg, two short cuts, faded out)
 
 2. CREDIT REQUIRED (CC BY 3.0)
 

@@ -27,4 +27,4 @@ MonoBehaviour:
   giftPrefab: {fileID: 6462194682193486784, guid: c5379cda67af1b7289114ee4300fd7be, type: 3}
   deathEffect: {fileID: 5502177757798503939, guid: 8e275b63e25e7466098a5fdf70acf04d, type: 3}
   deathSound: 5
-  cluckOnDeath: 1
+  cluckOnDeath: 0
