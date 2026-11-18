@@ -18,5 +18,17 @@ public enum FirePattern
 {
     Single,
     Double,
-    Spread3
+    Spread3,
+    Spread5,
+    SpreadDouble
+}
+
+public enum BossAttackType
+{
+    EggRain,
+    DiveSlam,
+    FeatherFan,
+    LaserSweep,
+    SpiralBarrage,
+    MinionWave
 }

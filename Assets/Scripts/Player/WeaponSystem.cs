@@ -4,7 +4,7 @@ public class WeaponSystem : MonoBehaviour
 {
     [SerializeField] private WeaponDataSO[] byPowerLevel;
     [SerializeField] private Transform muzzle;
-    [SerializeField] private float doubleOffset = 0.25f;
+    [SerializeField] private float doubleOffset = 0.16f;
 
     private float cooldown;
 
@@ -36,6 +36,19 @@ public class WeaponSystem : MonoBehaviour
                 break;
             case FirePattern.Spread3:
                 Spawn(weapon, 0f, 0f);
+                Spawn(weapon, 0f, weapon.spreadAngle);
+                Spawn(weapon, 0f, -weapon.spreadAngle);
+                break;
+            case FirePattern.Spread5:
+                Spawn(weapon, 0f, 0f);
+                Spawn(weapon, 0f, weapon.spreadAngle);
+                Spawn(weapon, 0f, -weapon.spreadAngle);
+                Spawn(weapon, 0f, weapon.spreadAngle * 2f);
+                Spawn(weapon, 0f, -weapon.spreadAngle * 2f);
+                break;
+            case FirePattern.SpreadDouble:
+                Spawn(weapon, -doubleOffset, 0f);
+                Spawn(weapon, doubleOffset, 0f);
                 Spawn(weapon, 0f, weapon.spreadAngle);
                 Spawn(weapon, 0f, -weapon.spreadAngle);
                 break;

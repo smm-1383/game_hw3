@@ -53,6 +53,6 @@ public class HUD : MonoBehaviour
 
     private void ShowPower(int power)
     {
-        powerText.text = "Power " + power;
+        powerText.text = "POWER " + power;
     }
 }

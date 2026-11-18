@@ -2517,8 +2517,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d7ac666bc5179712aaec594374f83713, type: 2}
   - {fileID: 11400000, guid: ecedd88d19bf9c93b9a1b8cb78350bab, type: 2}
   - {fileID: 11400000, guid: cf484df236637a3bb954b505b9bbcdc8, type: 2}
+  - {fileID: 11400000, guid: 86f6fc6c9699a2afa8e9d1fe3348b3e2, type: 2}
+  - {fileID: 11400000, guid: c56a2f747e7e9cb7e8c75a1633cbdd04, type: 2}
   muzzle: {fileID: 612582576942468582}
-  doubleOffset: 0.25
+  doubleOffset: 0.16
 --- !u!114 &3336660191515617596
 MonoBehaviour:
   m_ObjectHideFlags: 0
