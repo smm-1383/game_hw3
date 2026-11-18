@@ -102,6 +102,11 @@ public abstract class Enemy : MonoBehaviour, IDamageable, IBombable, IPoolable, 
     {
         dead = true;
         GameManager.Instance.AddScore(data.score);
+        GameEvents.Sfx?.Invoke(data.deathSound);
+        if (data.cluckOnDeath)
+        {
+            GameEvents.Sfx?.Invoke(SfxType.Cluck);
+        }
         Drop();
         if (data.deathEffect != null)
         {

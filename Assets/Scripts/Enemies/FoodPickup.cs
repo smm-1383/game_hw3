@@ -7,6 +7,7 @@ public class FoodPickup : Pickup
 
     protected override void Collect()
     {
+        GameEvents.Sfx?.Invoke(SfxType.FoodPickup);
         GameManager.Instance.AddScore(points);
         GameManager.Instance.AddFood(foodAmount);
     }

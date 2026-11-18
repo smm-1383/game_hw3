@@ -16,6 +16,7 @@ MonoBehaviour:
   sceneName: Level1
   displayName: Planet Orbit
   music: {fileID: 8300000, guid: 79d45a53b846e5e1b86c201720f606c6, type: 3}
+  bossMusic: {fileID: 8300000, guid: 881df1437574ae9799a51e561705cfff, type: 3}
   theme:
     layerSprites:
     - {fileID: 21300000, guid: bdebf20fc34fcfc789b4947a39c53c35, type: 3}

@@ -20,6 +20,7 @@ public class WeaponSystem : MonoBehaviour
         int index = Mathf.Clamp(GameManager.Instance.Player.power - 1, 0, byPowerLevel.Length - 1);
         WeaponDataSO weapon = byPowerLevel[index];
         cooldown = 1f / weapon.fireRate;
+        GameEvents.Sfx?.Invoke(SfxType.Fire);
         Fire(weapon);
     }
 

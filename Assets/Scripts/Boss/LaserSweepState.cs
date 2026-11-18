@@ -38,6 +38,7 @@ public class LaserSweepState : BossAttackState
             {
                 live = true;
                 beam.SetLive(true);
+                GameEvents.Sfx?.Invoke(SfxType.LaserSweep);
             }
             return;
         }

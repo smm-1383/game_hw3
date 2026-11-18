@@ -70,6 +70,10 @@ public class Boss : Enemy
     {
         base.Update();
         machine.Tick();
+        if (enraged && !dying)
+        {
+            spriteRenderer.color = Color.Lerp(bossData.enragedTint, bossData.warningColor, Mathf.PingPong(Time.time * 3f, 1f));
+        }
         BossAttackState attack = machine.Current as BossAttackState;
         if (attack == null)
         {
@@ -103,6 +107,7 @@ public class Boss : Enemy
         if (!dying && !enraged && HealthPercent < bossData.enrageThreshold)
         {
             enraged = true;
+            GameEvents.BossEnraged?.Invoke();
             machine.ChangeState(new EnragedState(this));
         }
     }
