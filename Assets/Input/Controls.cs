@@ -131,6 +131,26 @@ public partial class @Controls: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""CheatOpen"",
+                    ""type"": ""Button"",
+                    ""id"": ""a02201de-606c-42ce-af88-b78bc8639969"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""CheatClose"",
+                    ""type"": ""Button"",
+                    ""id"": ""aff81966-96c0-4831-a8e5-957c6d967110"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -318,6 +338,28 @@ public partial class @Controls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": ""Gamepad"",
                     ""action"": ""Pause"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""836705d2-e700-4ea2-884e-77ccea8c92ba"",
+                    ""path"": ""<Keyboard>/leftBracket"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""CheatOpen"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""18d5b4b6-3b50-4d80-adde-7b0d4340e290"",
+                    ""path"": ""<Keyboard>/rightBracket"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""CheatClose"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -637,6 +679,8 @@ public partial class @Controls: IInputActionCollection2, IDisposable
         m_Gameplay_Fire = m_Gameplay.FindAction("Fire", throwIfNotFound: true);
         m_Gameplay_Missile = m_Gameplay.FindAction("Missile", throwIfNotFound: true);
         m_Gameplay_Pause = m_Gameplay.FindAction("Pause", throwIfNotFound: true);
+        m_Gameplay_CheatOpen = m_Gameplay.FindAction("CheatOpen", throwIfNotFound: true);
+        m_Gameplay_CheatClose = m_Gameplay.FindAction("CheatClose", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -730,6 +774,8 @@ public partial class @Controls: IInputActionCollection2, IDisposable
     private readonly InputAction m_Gameplay_Fire;
     private readonly InputAction m_Gameplay_Missile;
     private readonly InputAction m_Gameplay_Pause;
+    private readonly InputAction m_Gameplay_CheatOpen;
+    private readonly InputAction m_Gameplay_CheatClose;
     /// <summary>
     /// Provides access to input actions defined in input action map "Gameplay".
     /// </summary>
@@ -757,6 +803,14 @@ public partial class @Controls: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Gameplay/Pause".
         /// </summary>
         public InputAction @Pause => m_Wrapper.m_Gameplay_Pause;
+        /// <summary>
+        /// Provides access to the underlying input action "Gameplay/CheatOpen".
+        /// </summary>
+        public InputAction @CheatOpen => m_Wrapper.m_Gameplay_CheatOpen;
+        /// <summary>
+        /// Provides access to the underlying input action "Gameplay/CheatClose".
+        /// </summary>
+        public InputAction @CheatClose => m_Wrapper.m_Gameplay_CheatClose;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -795,6 +849,12 @@ public partial class @Controls: IInputActionCollection2, IDisposable
             @Pause.started += instance.OnPause;
             @Pause.performed += instance.OnPause;
             @Pause.canceled += instance.OnPause;
+            @CheatOpen.started += instance.OnCheatOpen;
+            @CheatOpen.performed += instance.OnCheatOpen;
+            @CheatOpen.canceled += instance.OnCheatOpen;
+            @CheatClose.started += instance.OnCheatClose;
+            @CheatClose.performed += instance.OnCheatClose;
+            @CheatClose.canceled += instance.OnCheatClose;
         }
 
         /// <summary>
@@ -818,6 +878,12 @@ public partial class @Controls: IInputActionCollection2, IDisposable
             @Pause.started -= instance.OnPause;
             @Pause.performed -= instance.OnPause;
             @Pause.canceled -= instance.OnPause;
+            @CheatOpen.started -= instance.OnCheatOpen;
+            @CheatOpen.performed -= instance.OnCheatOpen;
+            @CheatOpen.canceled -= instance.OnCheatOpen;
+            @CheatClose.started -= instance.OnCheatClose;
+            @CheatClose.performed -= instance.OnCheatClose;
+            @CheatClose.canceled -= instance.OnCheatClose;
         }
 
         /// <summary>
@@ -1063,6 +1129,20 @@ public partial class @Controls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnPause(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "CheatOpen" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnCheatOpen(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "CheatClose" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnCheatClose(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

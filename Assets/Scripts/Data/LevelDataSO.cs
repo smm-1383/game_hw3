@@ -7,6 +7,7 @@ public class LevelDataSO : ScriptableObject
     public string sceneName;
     public string displayName;
     public AudioClip music;
+    public AudioClip bossMusic;
     public ThemeData theme;
     public LevelDataSO nextLevel;
     public RoundEntry[] rounds;

@@ -169,6 +169,7 @@ public class Chicken : Enemy
         eggTimer = Random.Range(eggMin, eggMax);
         if (data.eggPrefab != null)
         {
+            GameEvents.Sfx?.Invoke(SfxType.Cluck);
             Egg egg = PoolManager.Instance.Get(data.eggPrefab, transform.position, Quaternion.identity);
             if (PlayerController.Instance != null && Random.value < aimChance)
             {

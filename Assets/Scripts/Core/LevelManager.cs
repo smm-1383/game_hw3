@@ -66,6 +66,10 @@ public class LevelManager : MonoBehaviour
             game.RoundIndex = i;
             GameEvents.RoundStarted?.Invoke(level.levelNumber, i + 1, total);
             SaveSystem.Save(game.CreateSave());
+            if (level.rounds[i].wave.waveType == WaveType.Boss && AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlayMusic(level.bossMusic);
+            }
             yield return new WaitForSeconds(roundIntroDelay);
             spawner.StartRound(level.rounds[i]);
             yield return new WaitUntil(() => spawner.IsCleared);

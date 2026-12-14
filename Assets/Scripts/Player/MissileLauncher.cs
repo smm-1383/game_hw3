@@ -15,6 +15,8 @@ public class MissileLauncher : MonoBehaviour
         {
             return;
         }
+        GameEvents.Sfx?.Invoke(SfxType.MissileLaunch);
+        GameEvents.Sfx?.Invoke(SfxType.MissileBoom);
         if (shockwavePrefab != null)
         {
             PoolManager.Instance.Get(shockwavePrefab, transform.position, Quaternion.identity);

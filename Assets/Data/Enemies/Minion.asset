@@ -26,3 +26,5 @@ MonoBehaviour:
   foodPrefab: {fileID: 1889009869346795314, guid: 06ad525665f09fa13baa782adc4e9878, type: 3}
   giftPrefab: {fileID: 6462194682193486784, guid: c5379cda67af1b7289114ee4300fd7be, type: 3}
   deathEffect: {fileID: 5502177757798503939, guid: 8e275b63e25e7466098a5fdf70acf04d, type: 3}
+  deathSound: 5
+  cluckOnDeath: 0
