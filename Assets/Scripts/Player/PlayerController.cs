@@ -19,6 +19,7 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D body;
     private Vector2 moveInput;
     private bool invincible;
+    private float cheatOpenTime = float.NegativeInfinity;
 
     private void Awake()
     {
@@ -53,6 +54,23 @@ public class PlayerController : MonoBehaviour
         if (value.isPressed)
         {
             missileLauncher.Launch();
+        }
+    }
+
+    public void OnCheatOpen(InputValue value)
+    {
+        if (value.isPressed)
+        {
+            cheatOpenTime = Time.unscaledTime;
+        }
+    }
+
+    public void OnCheatClose(InputValue value)
+    {
+        if (value.isPressed && Time.unscaledTime - cheatOpenTime < 1f)
+        {
+            cheatOpenTime = float.NegativeInfinity;
+            GameManager.Instance.AddLife();
         }
     }
 

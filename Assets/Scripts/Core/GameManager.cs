@@ -216,6 +216,16 @@ public class GameManager : MonoBehaviour
         GameEvents.ScoreChanged?.Invoke(Player.score);
     }
 
+    public void AddLife()
+    {
+        if (Player.lives >= startLives)
+        {
+            return;
+        }
+        Player.lives++;
+        GameEvents.LivesChanged?.Invoke(Player.lives);
+    }
+
     public void LoseLife()
     {
         Player.lives = Mathf.Max(0, Player.lives - 1);
