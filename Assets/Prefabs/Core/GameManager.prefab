@@ -51,4 +51,4 @@ MonoBehaviour:
   menuSceneName: MainMenu
   startLives: 3
   startMissiles: 2
-  maxPower: 3
+  maxPower: 5

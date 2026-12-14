@@ -1,0 +1,19 @@
+public enum SfxType
+{
+    Fire,
+    MissileLaunch,
+    MissileBoom,
+    Explosion,
+    Cluck,
+    ChickenDeath,
+    EggSplat,
+    FoodPickup,
+    GiftPickup,
+    PlayerHit,
+    GameOver,
+    Victory,
+    LevelComplete,
+    UiClick,
+    BossRoar,
+    LaserSweep
+}

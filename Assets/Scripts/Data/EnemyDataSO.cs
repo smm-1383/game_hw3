@@ -17,4 +17,6 @@ public class EnemyDataSO : ScriptableObject
     public FoodPickup foodPrefab;
     public GiftBox giftPrefab;
     public GameObject deathEffect;
+    public SfxType deathSound = SfxType.Explosion;
+    public bool cluckOnDeath;
 }

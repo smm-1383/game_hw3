@@ -6,6 +6,7 @@ public class Egg : MonoBehaviour, IDamageable, IBombable, IPoolable, IHazard
     [SerializeField] private GameObject breakEffect;
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private Sprite[] variants;
+    [SerializeField] private float splatHeight = 0.3f;
     [SerializeField] private Vector2 scaleRange = new Vector2(0.8f, 1.25f);
 
     private Vector2 direction;
@@ -48,6 +49,11 @@ public class Egg : MonoBehaviour, IDamageable, IBombable, IPoolable, IHazard
     {
         transform.position += (Vector3)(direction * speed * Time.deltaTime);
         Vector3 position = transform.position;
+        if (position.y < ScreenArea.Bottom + splatHeight)
+        {
+            Break();
+            return;
+        }
         bool outside = position.y < ScreenArea.Bottom - 1f || position.x < ScreenArea.Left - 1f || position.x > ScreenArea.Right + 1f;
         if (outside)
         {
@@ -76,6 +82,7 @@ public class Egg : MonoBehaviour, IDamageable, IBombable, IPoolable, IHazard
         {
             return;
         }
+        GameEvents.Sfx?.Invoke(SfxType.EggSplat);
         if (breakEffect != null)
         {
             PoolManager.Instance.Get(breakEffect, transform.position, Quaternion.identity);

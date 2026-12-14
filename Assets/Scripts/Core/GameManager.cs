@@ -10,7 +10,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private string menuSceneName = "MainMenu";
     [SerializeField] private int startLives = 3;
     [SerializeField] private int startMissiles = 2;
-    [SerializeField] private int maxPower = 3;
+    [SerializeField] private int maxPower = 5;
 
     public int LevelIndex { get; private set; }
     public int RoundIndex { get; set; }
@@ -214,6 +214,16 @@ public class GameManager : MonoBehaviour
     {
         Player.score += amount;
         GameEvents.ScoreChanged?.Invoke(Player.score);
+    }
+
+    public void AddLife()
+    {
+        if (Player.lives >= startLives)
+        {
+            return;
+        }
+        Player.lives++;
+        GameEvents.LivesChanged?.Invoke(Player.lives);
     }
 
     public void LoseLife()

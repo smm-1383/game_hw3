@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b00902800c6202413a79bbc840c4569b, type: 3}
+  m_Name: Boss_L1
+  m_EditorClassIdentifier: Assembly-CSharp::BossDataSO
+  bossName: Giant Chicken
+  maxHp: 1100
+  enrageThreshold: 0.3
+  hoverViewportY: 0.66
+  moveSpeed: 3
+  sideMargin: 2.5
+  muzzleDrop: 1.2459999
+  introSpeed: 5
+  introPause: 1
+  warningColor: {r: 1, g: 0.3, b: 0.3, a: 1}
+  enragedTint: {r: 1, g: 0.6, b: 0.6, a: 1}
+  attacks:
+  - type: 0
+    duration: 6
+    telegraph: 0
+    interval: 1.2
+    count: 5
+    spread: 36
+    speed: 5.2
+  - type: 1
+    duration: 0
+    telegraph: 1.4
+    interval: 0
+    count: 1
+    spread: 0
+    speed: 12
+  - type: 2
+    duration: 5
+    telegraph: 0
+    interval: 1.4
+    count: 5
+    spread: 60
+    speed: 6
+  enragedLanes:
+  - attacks:
+    - type: 0
+      duration: 5
+      telegraph: 0
+      interval: 1.2
+      count: 5
+      spread: 36
+      speed: 5.2
+    - type: 2
+      duration: 4
+      telegraph: 0
+      interval: 1.4
+      count: 5
+      spread: 60
+      speed: 6
+    - type: 1
+      duration: 0
+      telegraph: 1.4
+      interval: 0
+      count: 2
+      spread: 0
+      speed: 12
+  enragedRate: 1.35
+  minionInterval: 6
+  minionCount: 3
+  minionHp: 1
+  maxMinions: 8
+  minionData: {fileID: 11400000, guid: 523247631b8b9c3579c3ecfc50daeb15, type: 2}
+  minionPrefab: {fileID: 1171885481353060266, guid: d5b42df3508e17f1a9ec9503a6900260, type: 3}
+  featherPrefab: {fileID: 1119390590739940968, guid: c6262cbc20c381b4a8b3cd6cd67bdadc, type: 3}
+  beamPrefab: {fileID: 1436290981455607681, guid: 1a0c6d3a03012de798c557188aa8b0c0, type: 3}
+  deathTime: 2.5
+  deathFood: 8

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class PauseMenu : MonoBehaviour
@@ -27,6 +28,10 @@ public class PauseMenu : MonoBehaviour
     private void OnStateChanged(GameState state)
     {
         panel.SetActive(state == GameState.Paused);
+        if (state == GameState.Paused)
+        {
+            EventSystem.current.SetSelectedGameObject(resumeButton.gameObject);
+        }
     }
 
     private void Resume()

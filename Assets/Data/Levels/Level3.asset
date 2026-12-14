@@ -16,6 +16,7 @@ MonoBehaviour:
   sceneName: Level3
   displayName: Deep Cosmos
   music: {fileID: 8300000, guid: db8b7875e1c5181cf9612edb12600e51, type: 3}
+  bossMusic: {fileID: 8300000, guid: 881df1437574ae9799a51e561705cfff, type: 3}
   theme:
     layerSprites:
     - {fileID: 21300000, guid: 021497088560d384d895d19b8d22fd67, type: 3}

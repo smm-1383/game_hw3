@@ -19,6 +19,7 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D body;
     private Vector2 moveInput;
     private bool invincible;
+    private float cheatOpenTime = float.NegativeInfinity;
 
     private void Awake()
     {
@@ -56,6 +57,23 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    public void OnCheatOpen(InputValue value)
+    {
+        if (value.isPressed)
+        {
+            cheatOpenTime = Time.unscaledTime;
+        }
+    }
+
+    public void OnCheatClose(InputValue value)
+    {
+        if (value.isPressed && Time.unscaledTime - cheatOpenTime < 1f)
+        {
+            cheatOpenTime = float.NegativeInfinity;
+            GameManager.Instance.AddLife();
+        }
+    }
+
     public void OnPause(InputValue value)
     {
         if (value.isPressed)
@@ -73,6 +91,16 @@ public class PlayerController : MonoBehaviour
     }
 
     private void OnTriggerEnter2D(Collider2D other)
+    {
+        Touch(other);
+    }
+
+    private void OnTriggerStay2D(Collider2D other)
+    {
+        Touch(other);
+    }
+
+    private void Touch(Collider2D other)
     {
         if (invincible || !other.TryGetComponent(out IHazard hazard))
         {

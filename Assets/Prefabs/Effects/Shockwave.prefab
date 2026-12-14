@@ -80,8 +80,8 @@ ParticleSystem:
     enabled: 1
     startLifetime:
       serializedVersion: 3
-      minMaxState: 3
-      scalar: 0.6
+      minMaxState: 0
+      scalar: 0.7
       minScalar: 0.6
       maxCurve:
         serializedVersion: 2
@@ -463,24 +463,24 @@ ParticleSystem:
     curve:
       serializedVersion: 3
       minMaxState: 1
-      scalar: 1
+      scalar: 26
       minScalar: 1
       maxCurve:
         serializedVersion: 2
         m_Curve:
         - serializedVersion: 3
           time: 0
-          value: 0.05
+          value: 0.02
           inSlope: 0
-          outSlope: 15.95
+          outSlope: 0.98
           tangentMode: 0
           weightedMode: 0
           inWeight: 0
           outWeight: 0
         - serializedVersion: 3
           time: 1
-          value: 16
-          inSlope: 15.95
+          value: 1
+          inSlope: 0.98
           outSlope: 0
           tangentMode: 0
           weightedMode: 0
@@ -2267,7 +2267,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 382828cb2c7bccfce879c2c131a3aac1, type: 2}
+  - {fileID: 2100000, guid: 7188e7b370ad5d9f1af9bfbd6d1b3a2f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
